@@ -1,0 +1,33 @@
+Date,Customer,Phone,Item,Qty,Rate,Cost,Payment,Status,Delivery,Notes
+01-11-2026,Aarohi Mehta,9876501234,Rasmalai Cake,2,850,420,Paid,Delivered,02-11-2026,Loyal customer
+01-11-2026,Kavya Iyer,9876507890,Walnut Brownie Box (12pcs),2,850,380,Paid,Delivered,02-11-2026,Festive gifting
+01-11-2026,Hetal Shah,9876514567,Chocolate Chip Cookies Box,3,400,180,Paid,Delivered,02-11-2026,
+02-11-2026,Nisha Verma,9876502345,Red Velvet Cake,1,700,350,Paid,Delivered,03-11-2026,Eggless
+02-11-2026,Dhara Patel,9876509012,Blueberry Cheesecake,1,780,330,Paid,Delivered,03-11-2026,
+02-11-2026,Priya Kulkarni,9876503456,Brownie Box (6pcs),4,450,200,Paid,Delivered,03-11-2026,Office Diwali party
+02-11-2026,Isha Trivedi,9876508901,Red Velvet Jar Cake,4,320,150,Paid,Delivered,03-11-2026,
+03-11-2026,Sanika Joshi,9876504567,Butterscotch Cake,1,600,280,Paid,Delivered,04-11-2026,Less sweet
+03-11-2026,Rhea Shah,9876505678,Chocolate Cupcakes (12pcs),2,550,260,Paid,Delivered,04-11-2026,
+03-11-2026,Meghna Deshpande,9876506789,Rasmalai Cake,1,850,420,Paid,Delivered,04-11-2026,Family dinner
+03-11-2026,Tanvi Rao,9876510123,Tea Cake Loaf,2,260,150,Paid,Delivered,04-11-2026,
+03-11-2026,Ritika Singh,9876511234,Chocolate Truffle Cake,1,750,380,Paid,Delivered,04-11-2026,
+03-11-2026,Pooja Bhatt,9876512345,Walnut Brownie Box (12pcs),5,800,380,Paid,Delivered,04-11-2026,Corporate bulk rate
+04-11-2026,Anjali Sharma,9876513456,Black Forest Cake,1,650,340,Paid,Delivered,05-11-2026,Birthday order
+04-11-2026,Aarohi Mehta,9876501234,Oreo Jar Cake,3,300,140,Paid,Delivered,05-11-2026,
+04-11-2026,Kavya Iyer,9876507890,Pineapple Cake,1,550,240,Paid,Delivered,05-11-2026,
+04-11-2026,Dhara Patel,9876509012,Chocolate Chip Cookies Box,2,400,180,Paid,Delivered,05-11-2026,
+04-11-2026,Hetal Shah,9876514567,Brownie Box (6pcs),2,450,200,Pending,Delivered,05-11-2026,Will pay via UPI tonight
+05-11-2026,Priya Kulkarni,9876503456,Chocolate Truffle Cake,1,750,380,Paid,Delivered,06-11-2026,
+05-11-2026,Isha Trivedi,9876508901,Blueberry Cheesecake,1,780,330,Paid,Delivered,06-11-2026,
+06-11-2026,Rhea Shah,9876505678,Red Velvet Jar Cake,3,320,150,Paid,Delivered,07-11-2026,
+06-11-2026,Tanvi Rao,9876510123,Chocolate Cupcakes (12pcs),1,550,260,Paid,Delivered,07-11-2026,
+06-11-2026,Pooja Bhatt,9876512345,Chocolate Chip Cookies Box,4,380,180,Pending,Delivered,07-11-2026,"Office event, pay later"
+07-11-2026,Aarohi Mehta,9876501234,Red Velvet Cake,1,670,350,Paid,Delivered,08-11-2026,Loyalty discount
+07-11-2026,Meghna Deshpande,9876506789,Tea Cake Loaf,2,260,150,Paid,Delivered,08-11-2026,
+07-11-2026,Sanika Joshi,9876504567,Oreo Jar Cake,2,300,140,Paid,Delivered,08-11-2026,
+07-11-2026,Ritika Singh,9876511234,Brownie Box (6pcs),2,450,200,Paid,Delivered,08-11-2026,
+08-11-2026,Kavya Iyer,9876507890,Rasmalai Cake,1,850,420,Paid,Shipped,09-11-2026,
+08-11-2026,Nisha Verma,9876502345,Blueberry Cheesecake,1,780,330,Pending,Confirmed,10-11-2026,Advance order
+08-11-2026,Dhara Patel,9876509012,Chocolate Truffle Cake,1,750,380,Paid,Shipped,09-11-2026,
+08-11-2026,Anjali Sharma,9876513456,Walnut Brownie Box (12pcs),2,850,380,Pending,Confirmed,10-11-2026,Advance order
+08-11-2026,Isha Trivedi,9876508901,Butterscotch Cake,1,600,280,Paid,Shipped,09-11-2026,
