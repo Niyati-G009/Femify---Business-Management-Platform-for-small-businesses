@@ -1,0 +1,12 @@
+flask==3.0.3
+flask-cors==4.0.1
+python-dotenv==1.0.1
+supabase==2.31.0
+requests==2.32.3
+pandas==3.0.5
+openpyxl==3.1.5
+# Responses API support for the server-side chatbot.
+google-genai
+# supabase-auth 2.31.0 requires PyJWT 2.12.0 or later.
+PyJWT>=2.12.0,<3.0.0
+cryptography==43.0.1

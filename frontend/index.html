@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Femify — Business Platform</title>
+<meta name="description" content="Femify — one dashboard for sales, inventory, customers and growth." />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Chart.js -->
+<script src="chart.umd.min.js"></script>
+<!-- jsPDF -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+<!-- ============================= APP NAV ============================= -->
+<nav id="app-nav" class="app-nav hidden">
+  <div class="nav-brand" data-nav="dashboard">Femify</div>
+  <button id="nav-toggle" class="nav-toggle" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="nav-links">
+    <a href="#/dashboard" data-nav="dashboard">Overview</a>
+    <a href="#/orders" data-nav="orders">Orders</a>
+    <a href="#/customers" data-nav="customers">Customers</a>
+    <a href="#/products" data-nav="products">Products</a>
+    <a href="#/inventory" data-nav="inventory">Inventory</a>
+    <a href="#/expenses" data-nav="expenses">Expenses</a>
+    <a href="#/analytics" data-nav="analytics">Business Report</a>
+    <a href="#/recommendations" data-nav="recommendations">Recommendations</a>
+    <a href="#/assistant" data-nav="assistant">AI Assistant</a>
+  </div>
+  <div class="nav-user">
+    <span id="nav-business-name" class="nav-business-name"></span>
+    <div class="nav-avatar-menu">
+      <button id="nav-avatar" class="nav-avatar">A</button>
+      <div id="nav-dropdown" class="nav-dropdown hidden">
+        <a href="#/profile">Profile</a>
+        <button id="btn-logout">Log out</button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<main id="app-root">
+
+<!-- ============================= LANDING ============================= -->
+<section id="view-landing" class="view active landing">
+  <div class="landing-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="landing-topbar">
+    <div class="topbar-wordmark">Femify</div>
+    <div class="topbar-links">
+      <a href="#/login" class="link-ghost">Log in</a>
+    </div>
+  </header>
+
+  <div class="landing-hero">
+    <div class="glass-card gc-1"><span class="gc-icon">◐</span>Sales &amp; profit, today</div>
+    <div class="glass-card gc-2"><span class="gc-icon">▢</span>Inventory that flags itself</div>
+    <div class="glass-card gc-3"><span class="gc-icon">◈</span>Customers who come back</div>
+    <div class="glass-card gc-4"><span class="gc-icon">✦</span>Import a CSV in a minute</div>
+    <div class="glass-card gc-5"><span class="gc-icon">◇</span>An assistant that knows your numbers</div>
+    <div class="glass-card gc-6"><span class="gc-icon">▤</span>Reports, one click to PDF</div>
+
+    <h1 class="hero-wordmark">FEMIFY</h1>
+    <p class="hero-tagline">The business platform for the shop, studio or store you're building.</p>
+
+    <div class="hero-actions">
+      <button class="btn btn-primary" id="btn-get-started">Get Started</button>
+      <button class="btn btn-ghost-light" id="btn-see-demo">See Demo</button>
+    </div>
+  </div>
+
+
+</section>
+</section>
+
+<!-- ============================= LOGIN ============================= -->
+<section id="view-login" class="view auth-view">
+  <div class="auth-shell">
+    <a href="#/" class="auth-back">← Back</a>
+    <h2 class="auth-title">Welcome back</h2>
+    <p class="auth-subtitle">Log in to your Femify dashboard.</p>
+
+    <div id="clerk-signin-mount"></div>
+
+    <button type="button" class="btn-google" id="btn-google-login">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" style="margin-right:10px;">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      Continue with Google
+    </button>
+
+    <div class="auth-divider"><span>or</span></div>
+
+    <form id="form-fallback-login" class="auth-form">
+      <label>Email
+        <input type="email" name="email" placeholder="you@business.com" />
+      </label>
+      <label>Password
+        <input type="password" name="password" placeholder="••••••••" />
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+
+      <p class="auth-forgot">
+        <a href="#" id="link-forgot-password">Forgot your password?</a>
+      </p>
+
+      <div id="forgot-password-panel" class="forgot-panel hidden">
+        <div id="forgot-step-email">
+          <h4 class="forgot-title">Reset your password</h4>
+          <p class="forgot-sub">We'll send a 6-digit code to your email.</p>
+          <label>Email
+            <input type="email" id="forgot-email" placeholder="you@business.com" />
+          </label>
+          <button type="button" class="btn btn-primary btn-block" id="btn-forgot-send-code">Send reset code</button>
+          <p class="forgot-cancel"><a href="#" id="link-forgot-cancel-1">Cancel</a></p>
+        </div>
+
+        <div id="forgot-step-reset" class="hidden">
+          <h4 class="forgot-title">Enter your reset code</h4>
+          <p class="forgot-sub">Check your inbox for a 6-digit code.</p>
+          <label>Reset code
+            <input type="text" id="forgot-code" inputmode="numeric" autocomplete="one-time-code" placeholder="123456" />
+          </label>
+          <label>New password
+            <input type="password" id="forgot-new-password" autocomplete="new-password" placeholder="At least 15 characters" />
+          </label>
+          <button type="button" class="btn btn-primary btn-block" id="btn-forgot-submit">Reset password</button>
+          <p class="forgot-cancel"><a href="#" id="link-forgot-cancel-2">Cancel</a></p>
+        </div>
+      </div>
+    </form>
+
+    <p class="auth-switch">New here? <a href="#/register">Create an account</a></p>
+  </div>
+</section>
+
+<!-- ============================= REGISTER ============================= -->
+<section id="view-register" class="view auth-view">
+  <div class="auth-shell">
+    <a href="#/" class="auth-back">← Back</a>
+    <h2 class="auth-title">Create your account</h2>
+    <p class="auth-subtitle">A few details, then we'll set up your business.</p>
+
+    <div id="clerk-signup-mount"></div>
+
+    <button type="button" class="btn-google" id="btn-google-register">
+      <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true" style="margin-right:10px;">
+        <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+        <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+        <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+      </svg>
+      Continue with Google
+    </button>
+
+    <div class="auth-divider"><span>or</span></div>
+
+    <form id="form-fallback-register" class="auth-form">
+      <label>Owner name
+        <input type="text" name="owner_name" required placeholder="Aisha Mehta" />
+      </label>
+      <label>Business name
+        <input type="text" name="business_name" required placeholder="Femify Boutique" />
+      </label>
+      <label>Email
+        <input type="email" name="email" required placeholder="you@business.com" />
+      </label>
+      <label>Password
+        <input type="password" name="password" required placeholder="••••••••" />
+      </label>
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="#/login">Log in</a></p>
+  </div>
+</section>
+
+<!-- ============================= BUSINESS SETUP ============================= -->
+<section id="view-business-setup" class="view setup-view">
+  <div class="setup-shell">
+    <div class="setup-progress">
+      <div class="step active" data-step="1">1<span>Business details</span></div>
+      <div class="step" data-step="2">2<span>AI data import</span></div>
+      <div class="step" data-step="3">3<span>Ready</span></div>
+    </div>
+
+    <div class="setup-panel active" id="setup-step-1">
+      <h2>Tell us about your business</h2>
+      <p class="setup-hint">This information helps Femify understand the business behind your data.</p>
+      <form id="form-business-setup" class="setup-form">
+        <label>Business name
+          <input type="text" name="business_name" required placeholder="Femify Boutique" />
+        </label>
+        <label>Category
+          <select name="category" required>
+            <option value="">Select a category</option>
+            <option>Fashion & Accessories</option>
+            <option>Food & Beverage</option>
+            <option>Beauty & Wellness</option>
+            <option>Home & Lifestyle</option>
+            <option>Electronics</option>
+            <option>Other</option>
+          </select>
+        </label>
+        <label>Business description
+          <textarea name="description" rows="3" placeholder="What do you sell, and to whom?"></textarea>
+        </label>
+        <label>Business started on
+          <input type="date" name="started_on" />
+        </label>
+        <label>Phone
+          <input type="tel" name="phone" placeholder="9876543210" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Continue to data import</button>
+      </form>
+    </div>
+
+    <div class="setup-panel" id="setup-step-2">
+      <h2>Bring in your business data</h2>
+      <p class="setup-hint">
+        The most important file is your <strong>sales log</strong> — a list of what you sold, to whom, and for how much.
+        Femify will create your customer list, product catalog, and revenue report from it automatically.
+      </p>
+
+      <div class="dropzone-section">
+        <label class="dropzone-label">Sales log <span class="required-tag">Required</span></label>
+        <div class="dropzone" id="dropzone-sales">
+          <input type="file" id="input-sales" accept=".csv,.xlsx,.xls" hidden />
+          <p><strong>Drag your sales log here</strong> or <button type="button" class="link-btn" data-browse="input-sales">browse</button></p>
+          <p class="dropzone-sub">One row per sale • columns like Date, Customer, Item, Qty, Rate</p>
+        </div>
+        <div class="dropzone-file-list" id="list-sales"></div>
+      </div>
+
+      <div class="dropzone-section">
+        <label class="dropzone-label">Product catalog <span class="optional-tag">Optional</span></label>
+        <div class="dropzone" id="dropzone-products">
+          <input type="file" id="input-products" accept=".csv,.xlsx,.xls" hidden />
+          <p><strong>Drag your product list here</strong> or <button type="button" class="link-btn" data-browse="input-products">browse</button></p>
+          <p class="dropzone-sub">If you skip this, Femify will build your catalog from your sales log</p>
+        </div>
+        <div class="dropzone-file-list" id="list-products"></div>
+      </div>
+
+      <div class="dropzone-section">
+        <label class="dropzone-label">Expense log <span class="optional-tag">Optional</span></label>
+        <div class="dropzone" id="dropzone-expenses">
+          <input type="file" id="input-expenses" accept=".csv,.xlsx,.xls" hidden />
+          <p><strong>Drag your expense list here</strong> or <button type="button" class="link-btn" data-browse="input-expenses">browse</button></p>
+          <p class="dropzone-sub">Femify uses this for your net profit calculation</p>
+        </div>
+        <div class="dropzone-file-list" id="list-expenses"></div>
+      </div>
+
+      <div id="setup-ai-status" class="import-preview hidden"></div>
+      <div id="setup-import-summary" class="import-preview hidden"></div>
+
+      <div class="setup-nav">
+        <button class="btn btn-ghost" id="btn-back-setup-1">Back</button>
+        <div class="setup-nav-right">
+          <button class="btn btn-ghost" id="btn-skip-import">Skip for now</button>
+          <button class="btn btn-primary" id="btn-analyze-import" disabled>Analyze & prepare data</button>
+        </div>
+      </div>
+
+      <p class="setup-hint" id="skip-hint" style="margin-top: 1rem; text-align: center;">
+        Don't have any files yet? <button type="button" class="link-btn" id="btn-skip-inline">Skip import</button> and add records from your dashboard.
+      </p>
+    </div>
+
+    <div class="setup-panel" id="setup-step-3">
+      <h2>Your Femify workspace is ready</h2>
+      <p class="setup-hint">Your business data has been organized into the Femify tables. You can review and edit everything from the dashboard.</p>
+      <div id="setup-final-summary" class="import-preview"></div>
+      <div class="setup-nav">
+        <button class="btn btn-primary btn-block" id="btn-enter-dashboard">Open my dashboard</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= DASHBOARD ============================= -->
+<section id="view-dashboard" class="view app-view">
+  <div class="app-container">
+    <div class="view-header">
+      <div>
+        <h1>Business at a glance</h1>
+        <p class="view-sub" id="dashboard-date"></p>
+      </div>
+      <button class="btn btn-primary" data-open-import>+ Import Data</button>
+    </div>
+
+    <!-- 5 KPI cards from File A (Total Revenue, Total Orders, Next Delivery, Urgent Delivery, Net Profit) -->
+    <div class="kpi-grid" id="kpi-grid-quick">
+      <div class="kpi-card">
+        <div class="kpi-label">Total Revenue</div>
+        <div class="kpi-value" id="kpi-revenue">₹0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total Orders</div>
+        <div class="kpi-value" id="kpi-orders">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Next Delivery Date</div>
+        <div class="kpi-value" id="kpi-delivery-date">—</div>
+      </div>
+      <div class="kpi-card accent-warning">
+        <div class="kpi-label">Urgent Delivery</div>
+        <div class="kpi-value" id="kpi-urgent-delivery">0 Orders</div>
+      </div>
+      <div class="kpi-card accent-success">
+        <div class="kpi-label">Net Profit</div>
+        <div class="kpi-value" id="kpi-profit">₹0</div>
+      </div>
+    </div>
+
+    <div class="dash-grid">
+      <div class="card chart-card span-2">
+        <h3>Sales overview</h3>
+        <canvas id="chart-sales-overview"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h3>Top products</h3>
+        <canvas id="chart-top-products"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h3>Profit per category</h3>
+        <canvas id="chart-profit-category"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PRODUCTS ============================= -->
+<section id="view-products" class="view app-view">
+  <div class="app-container">
+    <div class="view-header">
+      <h1>Products</h1>
+      <div class="view-actions">
+        <button class="btn btn-ghost" data-open-import>+ Import Data</button>
+        <button class="btn btn-primary" data-open-record-modal="products">+ Add product</button>
+      </div>
+    </div>
+    <div class="table-toolbar">
+      <input type="search" placeholder="Search products…" class="search-input" data-search-for="products" />
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="table-products">
+        <thead><tr>
+          <th>Product ID</th><th>Name</th><th>Category</th><th>Selling price</th>
+          <th>Profit margin</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-state hidden" id="empty-products">No products yet — import a file or add one manually.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= INVENTORY ============================= -->
+<section id="view-inventory" class="view app-view">
+  <div class="app-container">
+    <div class="view-header">
+      <h1>Inventory</h1>
+      <div class="view-actions">
+        <button class="btn btn-ghost" data-open-import>+ Import Data</button>
+        <button class="btn btn-primary" data-open-record-modal="inventory">+ Add item</button>
+      </div>
+    </div>
+    <div class="table-toolbar">
+      <input type="search" placeholder="Search inventory…" class="search-input" data-search-for="inventory" />
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="table-inventory">
+        <thead><tr>
+          <th>Inventory ID</th><th>Item name</th><th>Category</th><th>Unit</th>
+          <th>Qty available</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-state hidden" id="empty-inventory">No inventory yet — import a file or add an item manually.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= CUSTOMERS ============================= -->
+<section id="view-customers" class="view app-view">
+  <div class="app-container">
+    <div class="view-header">
+      <h1>Customers</h1>
+      <div class="view-actions">
+        <button class="btn btn-ghost" data-open-import>+ Import Data</button>
+        <button class="btn btn-primary" data-open-record-modal="customers">+ Add customer</button>
+      </div>
+    </div>
+    <div class="table-toolbar">
+      <input type="search" placeholder="Search customers…" class="search-input" data-search-for="customers" />
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="table-customers">
+        <thead><tr>
+          <th>Customer ID</th><th>Name</th><th>Phone</th><th>Email</th><th>City</th>
+          <th>Total orders</th><th>Total spent</th><th>Last order</th><th>Type</th><th>Actions</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-state hidden" id="empty-customers">No customers yet — import a file or add one manually.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ORDERS ============================= -->
+<section id="view-orders" class="view app-view">
+  <div class="app-container">
+    <div class="view-header">
+      <h1>Orders</h1>
+      <div class="view-actions">
+        <button class="btn btn-ghost" data-open-import>+ Import Data</button>
+        <button class="btn btn-primary" data-open-record-modal="orders">+ Add order</button>
+      </div>
+    </div>
+    <div class="table-toolbar">
+      <input type="search" placeholder="Search orders…" class="search-input" data-search-for="orders" />
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="table-orders">
+        <thead><tr>
+          <th>Order ID</th><th>Customer</th><th>Item</th><th>Order date</th><th>Total</th>
+          <th>Payment</th><th>Status</th><th>Delivery date</th><th>Notes</th><th>Actions</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-state hidden" id="empty-orders">No orders yet — import a file or add one manually.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= EXPENSES ============================= -->
+<section id="view-expenses" class="view app-view">
+  <div class="app-container">
+    <div class="view-header">
+      <h1>Expenses</h1>
+      <div class="view-actions">
+        <button class="btn btn-ghost" data-open-import>+ Import Data</button>
+        <button class="btn btn-primary" data-open-record-modal="expenses">+ Add expense</button>
+      </div>
+    </div>
+    <div class="table-toolbar">
+      <input type="search" placeholder="Search expenses…" class="search-input" data-search-for="expenses" />
+    </div>
+    <div class="table-wrap">
+      <table class="data-table" id="table-expenses">
+        <thead><tr>
+          <th>Expense ID</th><th>Name</th><th>Category</th><th>Amount</th>
+          <th>Date</th><th>Payment mode</th><th>Status</th><th>Actions</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="empty-state hidden" id="empty-expenses">No expenses logged yet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= ANALYTICS (BUSINESS REPORT) ============================= -->
+<section id="view-analytics" class="view app-view">
+  <div class="app-container">
+    <div class="view-header">
+      <h1>Business Report &amp; Analytics</h1>
+      <button class="btn btn-primary" id="btn-download-report">Download report (PDF)</button>
+    </div>
+
+    <div class="kpi-grid" id="kpi-grid-analytics"></div>
+
+    <div class="dash-grid">
+      <div class="card chart-card span-2">
+        <h3>Revenue trend</h3>
+        <canvas id="chart-revenue-trend"></canvas>
+      </div>
+
+      <!-- Added from File A: Customer Repeat Rate + Payment Methods Breakdown -->
+      <div class="card chart-card">
+        <h3>Customers Repeat Rate</h3>
+        <canvas id="chart-customer-repeat"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h3>Payment Methods Breakdown</h3>
+        <canvas id="chart-payment-methods"></canvas>
+      </div>
+
+      <div class="card chart-card">
+        <h3>Sales by category</h3>
+        <canvas id="chart-sales-category"></canvas>
+      </div>
+      <div class="card chart-card">
+        <h3>Expenditure breakdown</h3>
+        <canvas id="chart-expenditure"></canvas>
+      </div>
+      <div class="card list-card">
+        <h3>Top selling products</h3>
+        <ol id="list-top-products"></ol>
+      </div>
+      <div class="card list-card">
+        <h3>Top customers</h3>
+        <ol id="list-top-customers"></ol>
+      </div>
+      <div class="card chart-card span-2">
+        <h3>Gross vs net profit</h3>
+        <canvas id="chart-profit-compare"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= RECOMMENDATIONS ============================= -->
+<section id="view-recommendations" class="view app-view">
+  <div class="app-container">
+    <div class="view-header">
+      <div>
+        <h1>Business recommendations</h1>
+        <p class="view-sub">Plain-language suggestions, generated from your own data — refreshes automatically as you add orders, products, customers and inventory.</p>
+      </div>
+      <button class="btn btn-ghost" id="btn-refresh-recommendations">Refresh</button>
+    </div>
+    <div class="recs-grid" id="recommendations-list"></div>
+    <p class="empty-state hidden" id="empty-recommendations">Add a few orders, products or customers to see insights here.</p>
+  </div>
+</section>
+
+<!-- ============================= AI ASSISTANT ============================= -->
+<section id="view-assistant" class="view app-view">
+  <div class="app-container assistant-container">
+    <div class="view-header"><h1>Bella AI</h1></div>
+    <div class="chat-shell">
+      <div class="chat-log" id="chat-log">
+        <div class="chat-msg chat-assistant">
+          Hi! I'm Bella, your femify assistant. Ask me about today's sales, low stock items, your best customers, or anything else in your dashboard.
+        </div>
+      </div>
+      <form id="chat-form" class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Ask about your business…" autocomplete="off" />
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================= PROFILE (File A avatar + 2-col layout) ============================= -->
+<section id="view-profile" class="view app-view">
+  <div class="app-container">
+    <div class="view-header"><h1>Profile</h1></div>
+    <div class="profile-layout-container">
+      <div class="card profile-card">
+        <div class="profile-avatar-header">
+          <div class="profile-avatar-circle">A</div>
+          <h2>Business Settings</h2>
+          <p class="profile-sub">Manage your studio preferences and credentials</p>
+        </div>
+        <form id="form-profile" class="setup-form profile-form-grid">
+          <label>Owner name <input type="text" name="owner_name" /></label>
+          <label>Business name <input type="text" name="business_name" /></label>
+          <label>Category <input type="text" name="category" /></label>
+          <label>Description <textarea name="description" rows="3"></textarea></label>
+          <label>Business started on <input type="date" name="started_on" /></label>
+          <label>Email <input type="email" name="email" /></label>
+          <label>Phone <input type="text" name="phone" /></label>
+          <div class="profile-actions">
+            <button type="submit" class="btn btn-primary">Save changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============================= SHARED MODALS ============================= -->
+<div id="modal-backdrop" class="modal-backdrop hidden">
+
+  <div class="modal" id="modal-import">
+    <div class="modal-head">
+      <h3>Import data</h3>
+      <button class="modal-close" data-close-modal>&times;</button>
+    </div>
+    <div class="import-type-tabs" id="modal-import-tabs">
+      <button class="tab active" data-type="customers">Customers</button>
+      <button class="tab" data-type="products">Products</button>
+      <button class="tab" data-type="inventory">Inventory</button>
+      <button class="tab" data-type="orders">Orders</button>
+      <button class="tab" data-type="expenses">Expenses</button>
+    </div>
+    <div class="dropzone" id="modal-dropzone">
+      <input type="file" id="modal-file-input" accept=".csv,.xlsx,.xls" hidden />
+      <p><strong>Drag a file here</strong> or <button type="button" id="modal-btn-browse" class="link-btn">browse</button></p>
+      <p class="dropzone-sub">.csv, .xlsx — one data type at a time</p>
+    </div>
+    <div id="modal-import-preview" class="import-preview hidden"></div>
+    <div class="setup-nav">
+      <button class="btn btn-ghost" data-close-modal>Cancel</button>
+      <button class="btn btn-primary hidden" id="modal-btn-confirm-import">Confirm import</button>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-record">
+    <div class="modal-head">
+      <h3 id="modal-record-title">Add record</h3>
+      <button class="modal-close" data-close-modal>&times;</button>
+    </div>
+    <form id="form-record" class="setup-form"></form>
+  </div>
+
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
